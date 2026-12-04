@@ -22,11 +22,36 @@ const savedIds = load('favorites', []);
 const favorites = new Set(Array.isArray(savedIds) ? savedIds : []);
 let listOrigin = 'home';
 let currentScreen = 'home';
-const defaultPlan = ['16:30', '19:30', false];
+function todayDate() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
+function emptyPlan() {
+    return ['', '', false, todayDate()];
+}
+
 let mealPlan = load('mealPlan', null);
-let hasPlan = Array.isArray(mealPlan) && mealPlan.length >= 2 &&
-    mealPlan.slice(0, 2).every(time => typeof time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(time));
-if (!hasPlan) mealPlan = [...defaultPlan];
+let hasPlan = Array.isArray(mealPlan) && mealPlan.length >= 4 &&
+    mealPlan.slice(0, 2).every(time => typeof time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(time)) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(mealPlan[3]);
+// Older time-only plans have no reliable date; require a new schedule.
+if (!hasPlan) mealPlan = emptyPlan();
+
+function planEnd(plan) {
+    const end = new Date(`${plan[3]}T${plan[1]}:00`);
+    if (plan[2]) end.setDate(end.getDate() + 1);
+    return end;
+}
+
+function planEnded(plan, now = new Date()) {
+    return planEnd(plan).getTime() <= now.getTime();
+}
+
+function scheduleStatus() {
+    if (!hasPlan) return 'No meal plan scheduled';
+    return `${planEnded(mealPlan) ? 'Schedule ended' : 'Scheduled'} · ${mealPlan[3]}`;
+}
 
 function timeToMinutes(time) {
     const [hours, minutes] = time.split(':').map(Number);
@@ -34,15 +59,15 @@ function timeToMinutes(time) {
 }
 
 function validateMealPlan() {
-    const { pre, post, nextDay } = $('meal-plan').elements;
+    const { pre, post, nextDay, date } = $('meal-plan').elements;
     const feedback = $('plan-feedback');
     const interval = $('meal-interval');
     const saveButton = $('save-plan');
     feedback.className = '';
     interval.textContent = '';
     saveButton.disabled = true;
-    if (!pre.value || !post.value) {
-        feedback.textContent = 'Please select both meal times.';
+    if (!pre.value || !post.value || !date.value) {
+        feedback.textContent = 'Please select a date and both meal times.';
         feedback.className = 'plan-error';
         return false;
     }
@@ -50,6 +75,11 @@ function validateMealPlan() {
     if (nextDay.checked) difference += 24 * 60;
     if (difference <= 0) {
         feedback.textContent = 'Post-workout meal must be after the pre-workout meal.';
+        feedback.className = 'plan-error';
+        return false;
+    }
+    if (planEnded([pre.value, post.value, nextDay.checked, date.value])) {
+        feedback.textContent = 'The post-workout time has already passed. Choose a future end time.';
         feedback.className = 'plan-error';
         return false;
     }
@@ -68,7 +98,10 @@ function updateHomeSchedule() {
     $('home-pre-time').textContent = hasPlan ? mealPlan[0] : '--:--';
     $('home-post-time').textContent = hasPlan ? mealPlan[1] : '--:--';
     $('home-next-day').hidden = !hasPlan || !mealPlan[2];
-    document.querySelector('.edit-plan').textContent = hasPlan ? 'Edit plan →' : 'Set plan →';
+    document.querySelector('.edit-plan').textContent = !hasPlan ? 'Set plan →' : planEnded(mealPlan) ? 'Set new plan →' : 'Edit plan →';
+    $('home-plan-status').textContent = scheduleStatus();
+    $('planner-status').textContent = scheduleStatus();
+    $('clear-plan').disabled = !hasPlan;
 }
 
 // Navigation
@@ -87,9 +120,13 @@ function show(screen, tab = screen) {
         updateHomeSchedule();
     }
     if (screen === 'plan') {
-        $('meal-plan').elements.pre.value = mealPlan[0];
-        $('meal-plan').elements.post.value = mealPlan[1];
-        $('meal-plan').elements.nextDay.checked = Boolean(mealPlan[2]);
+        const draft = hasPlan && !planEnded(mealPlan) ? mealPlan : emptyPlan();
+        const fields = $('meal-plan').elements;
+        fields.pre.value = draft[0];
+        fields.post.value = draft[1];
+        fields.nextDay.checked = Boolean(draft[2]);
+        fields.date.value = draft[3];
+        updateHomeSchedule();
         validateMealPlan();
     }
     window.scrollTo(0, 0);
@@ -265,14 +302,37 @@ $('meal-plan').addEventListener('input', () => {
 $('meal-plan').addEventListener('submit', event => {
     event.preventDefault();
     if (!validateMealPlan()) return;
-    const { pre, post, nextDay } = event.target.elements;
-    mealPlan = [pre.value, post.value, nextDay.checked];
+    const { pre, post, nextDay, date } = event.target.elements;
+    mealPlan = [pre.value, post.value, nextDay.checked, date.value];
     hasPlan = true;
     updateHomeSchedule();
     $('notice').textContent = store('mealPlan', mealPlan)
         ? 'Meal plan saved. Reminders are simulated.'
         : 'Plan saved for this session only. Browser storage unavailable.';
 });
+$('clear-plan').addEventListener('click', () => {
+    if (!hasPlan || !window.confirm('Clear your saved meal plan?')) return;
+    hasPlan = false;
+    mealPlan = emptyPlan();
+    let removed = true;
+    try {
+        localStorage.removeItem('workoutMeals.mealPlan');
+    } catch {
+        removed = false;
+    }
+    show('plan');
+    $('notice').textContent = removed ? 'Meal plan cleared.' :
+        'Plan cleared for this session only. Browser storage unavailable.';
+});
+
+// Refresh status while open and when returning to the tab.
+function refreshSchedule() {
+    updateHomeSchedule();
+    if (currentScreen === 'plan') validateMealPlan();
+}
+setInterval(refreshSchedule, 1000);
+document.addEventListener('visibilitychange', refreshSchedule);
+
 $('explore-search').addEventListener('submit', event => {
     event.preventDefault();
     browse();

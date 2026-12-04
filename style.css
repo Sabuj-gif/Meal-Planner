@@ -430,3 +430,8 @@ nav button { padding: 12px 3px; min-height: 44px; font-size: 14px; }
 .plan-warning { color: #926000; background: #fff3d6; }
 .plan-success { color: #24583e; background: #e8f3e8; }
 #save-plan:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Schedule lifecycle */
+.schedule-status { font-size: 13px; color: #53685b; margin: 0 0 12px; }
+.clear-plan { width: 100%; margin-top: 10px; color: #a32626; border-color: #d8aaaa; }
+.clear-plan:disabled { opacity: .45; cursor: not-allowed; }

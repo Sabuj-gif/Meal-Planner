@@ -1,4 +1,4 @@
-# Workout Meals V7
+# Workout Meals V7.1
 Open index.html with VS Code Live Server or a browser. No dependencies.
 
 - index.html: screens and controls
@@ -13,3 +13,5 @@ V5: compact home, dedicated Explore tab, overflow menu for planning, and preserv
 V5: compact search, meal timing chips, removable active filters, collapsible advanced filters and contextual results titles. Filters update immediately; Done closes the panel.
 
 V7: redesigned homepage with saved meal schedule, direct planner access, persistent favorites and meal plans, same-day time validation, overnight scheduling, and interval feedback. The 1–4 hour interval is a prototype scheduling suggestion, not a medical rule. No plan is displayed until saved.
+
+V7.1: dated one-off schedules, automatic ended status, confirmed manual clearing, and live status refresh. Older time-only plans must be recreated because their date is unknown. Ended schedules remain visible until cleared or replaced. Favorites are preserved.
