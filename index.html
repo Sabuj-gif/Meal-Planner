@@ -19,19 +19,74 @@
         </details>
     </header>
     <section id="home-screen">
-        <h1>Fuel your workout</h1>
-        <p>Eat better. Train better.</p>
-        <button class="hero" onclick="browse('Pre')">
-            <strong>Pre-workout meals →</strong>Find something to eat before exercise
+    <h1>Fuel your workout</h1>
+    <p>Eat better. Train better.</p>
+
+    <button class="hero" onclick="browse('Pre')">
+        <span class="hero-icon">⚡</span>
+
+        <span class="hero-content">
+            <strong>Pre-workout meals</strong>
+            <span>Find something to eat before exercise</span>
+        </span>
+
+        <span class="hero-arrow">→</span>
+    </button>
+
+    <button class="hero post" onclick="browse('Post')">
+        <span class="hero-icon">🍽️</span>
+
+        <span class="hero-content">
+            <strong>Post-workout meals</strong>
+            <span>Find meals for recovery</span>
+        </span>
+
+        <span class="hero-arrow">→</span>
+    </button>
+
+    <h2>Fitness goals</h2>
+    <div class="goalgrid" id="goals"></div>
+
+    <h2>Exercise types</h2>
+    <div class="goalgrid" id="exercises"></div>
+
+    <div class="schedule-heading">
+        <h2>Your meal schedule</h2>
+
+        <button class="edit-plan" onclick="show('plan')">
+            Edit plan →
         </button>
-        <button class="hero post" onclick="browse('Post')">
-            <strong>Post-workout meals →</strong>Find meals for recovery
-        </button>
-        <h2>Fitness goals</h2>
-        <div class="goalgrid" id="goals"></div>
-        <h2>Exercise types</h2>
-        <div class="goalgrid" id="exercises"></div>
-    </section>
+    </div>
+
+    <div class="schedule-card">
+        <div class="schedule-row">
+            <span class="schedule-icon">◷</span>
+
+            <div class="schedule-info">
+                <strong>Pre-workout meal</strong>
+                <small>Before exercise</small>
+            </div>
+
+            <strong id="home-pre-time">--:--</strong>
+        </div>
+
+        <div class="schedule-divider"></div>
+
+        <div class="schedule-row">
+            <span class="schedule-icon">◷</span>
+
+            <div class="schedule-info">
+                <strong>Post-workout meal</strong>
+                <small>After exercise</small>
+            </div>
+
+            <div class="schedule-time">
+                <strong id="home-post-time">--:--</strong>
+                <small id="home-next-day" hidden>+1 day</small>
+            </div>
+        </div>
+    </div>
+</section>
     <section id="explore-screen" hidden>
         <h1>Explore nutrition</h1>
         <form id="explore-search">
@@ -118,7 +173,10 @@
         <form id="meal-plan">
             <label>Pre-workout meal time<input name="pre" type="time" required value="16:30"></label>
             <label>Post-workout meal time<input name="post" type="time" required value="19:30"></label>
-            <button class="primary">Save meal plan</button>
+            <label class="next-day-option"><input name="nextDay" type="checkbox"> Post-workout meal is the next day</label>
+            <div id="meal-interval"></div>
+            <p id="plan-feedback" role="status"></p>
+            <button id="save-plan" class="primary" type="submit">Save meal plan</button>
         </form>
         <p class="muted">Prototype only: no actual notifications are sent.</p>
     </section>

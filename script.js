@@ -1,10 +1,75 @@
 // State and shared elements
 const $ = id => document.getElementById(id);
 const filters = $('filters');
-const favorites = new Set();
+function load(key, fallback) {
+    try {
+        return JSON.parse(localStorage.getItem(`workoutMeals.${key}`)) ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function store(key, value) {
+    try {
+        localStorage.setItem(`workoutMeals.${key}`, JSON.stringify(value));
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+const savedIds = load('favorites', []);
+const favorites = new Set(Array.isArray(savedIds) ? savedIds : []);
 let listOrigin = 'home';
 let currentScreen = 'home';
-let mealPlan = ['16:30', '19:30'];
+const defaultPlan = ['16:30', '19:30', false];
+let mealPlan = load('mealPlan', null);
+let hasPlan = Array.isArray(mealPlan) && mealPlan.length >= 2 &&
+    mealPlan.slice(0, 2).every(time => typeof time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(time));
+if (!hasPlan) mealPlan = [...defaultPlan];
+
+function timeToMinutes(time) {
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+}
+
+function validateMealPlan() {
+    const { pre, post, nextDay } = $('meal-plan').elements;
+    const feedback = $('plan-feedback');
+    const interval = $('meal-interval');
+    const saveButton = $('save-plan');
+    feedback.className = '';
+    interval.textContent = '';
+    saveButton.disabled = true;
+    if (!pre.value || !post.value) {
+        feedback.textContent = 'Please select both meal times.';
+        feedback.className = 'plan-error';
+        return false;
+    }
+    let difference = timeToMinutes(post.value) - timeToMinutes(pre.value);
+    if (nextDay.checked) difference += 24 * 60;
+    if (difference <= 0) {
+        feedback.textContent = 'Post-workout meal must be after the pre-workout meal.';
+        feedback.className = 'plan-error';
+        return false;
+    }
+    interval.textContent = `Time between meals: ${Math.floor(difference / 60)}h ${difference % 60}m`;
+    if (difference < 60 || difference > 240) {
+        feedback.textContent = 'Unusual meal interval. Make sure it fits your workout schedule.';
+        feedback.className = 'plan-warning';
+    } else {
+        feedback.textContent = 'Within the suggested scheduling window.';
+        feedback.className = 'plan-success';
+    }
+    saveButton.disabled = false;
+    return true;
+}
+function updateHomeSchedule() {
+    $('home-pre-time').textContent = hasPlan ? mealPlan[0] : '--:--';
+    $('home-post-time').textContent = hasPlan ? mealPlan[1] : '--:--';
+    $('home-next-day').hidden = !hasPlan || !mealPlan[2];
+    document.querySelector('.edit-plan').textContent = hasPlan ? 'Edit plan →' : 'Set plan →';
+}
 
 // Navigation
 function show(screen, tab = screen) {
@@ -18,9 +83,14 @@ function show(screen, tab = screen) {
     });
     $('notice').textContent = '';
     if (screen === 'saved') renderSaved();
+    if (screen === 'home') {
+        updateHomeSchedule();
+    }
     if (screen === 'plan') {
         $('meal-plan').elements.pre.value = mealPlan[0];
         $('meal-plan').elements.post.value = mealPlan[1];
+        $('meal-plan').elements.nextDay.checked = Boolean(mealPlan[2]);
+        validateMealPlan();
     }
     window.scrollTo(0, 0);
 }
@@ -146,6 +216,9 @@ function toggleFavorite(id) {
         favorites.add(id);
         $('notice').textContent = 'Item saved.';
     }
+    if (!store('favorites', [...favorites])) {
+        $('notice').textContent += ' Browser storage unavailable; change lasts this session only.';
+    }
     updateSaveButton(id);
 }
 
@@ -185,11 +258,20 @@ $('exercise-filter').innerHTML = ['Any', ...exerciseTypes]
     .map(name => `<option>${name.replaceAll('&', '&amp;')}</option>`).join('');
 filters.addEventListener('input', renderMeals);
 filters.addEventListener('submit', event => event.preventDefault());
+$('meal-plan').addEventListener('input', () => {
+    $('notice').textContent = '';
+    validateMealPlan();
+});
 $('meal-plan').addEventListener('submit', event => {
     event.preventDefault();
-    const { pre, post } = event.target.elements;
-    mealPlan = [pre.value, post.value];
-    $('notice').textContent = 'Meal plan saved (simulation).';
+    if (!validateMealPlan()) return;
+    const { pre, post, nextDay } = event.target.elements;
+    mealPlan = [pre.value, post.value, nextDay.checked];
+    hasPlan = true;
+    updateHomeSchedule();
+    $('notice').textContent = store('mealPlan', mealPlan)
+        ? 'Meal plan saved. Reminders are simulated.'
+        : 'Plan saved for this session only. Browser storage unavailable.';
 });
 $('explore-search').addEventListener('submit', event => {
     event.preventDefault();

@@ -265,3 +265,168 @@ nav button { padding: 12px 3px; min-height: 44px; font-size: 14px; }
 #results .tile { padding: 12px; gap: 10px; margin: 8px 0; }
 #results .emoji { font-size: 28px; padding: 9px; }
 #results .tile strong { margin-bottom: 3px; }
+
+/* Homepage hero cards. Improve the pre-workout and post workout cards*/
+
+#home-screen .hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 90px;
+    padding: 18px 16px;
+    margin-bottom: 12px;
+    text-align: left;
+    border-radius: 14px;
+}
+
+.hero-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 5px;
+}
+
+.hero-content strong {
+    font-size: 18px;
+}
+
+.hero-content span {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.hero-arrow {
+    font-size: 22px;
+}
+
+/* Homepage categories. Improve fitness goal and exercise cards */
+
+#home-screen h2 {
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+#home-screen #goals {
+    gap: 10px;
+}
+
+#home-screen #goals button {
+    min-height: 120px;
+    padding: 14px;
+    border-radius: 14px;
+}
+
+#home-screen #exercises {
+    gap: 10px;
+}
+
+#home-screen #exercises button {
+    min-height: 100px;
+    padding: 12px 6px;
+    border-radius: 14px;
+}
+
+/* Homepage meal schedule. Style of the meal schedule section*/
+
+.schedule-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+#home-screen .schedule-heading h2 {
+    margin: 0;
+}
+
+.edit-plan {
+    background: transparent;
+    border: none;
+    color: #24583e;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.schedule-card {
+    background: #ffffff;
+    border: 1px solid #cbd9ce;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.schedule-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+}
+
+.schedule-icon {
+    font-size: 26px;
+    color: #438763;
+}
+
+.schedule-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+}
+
+.schedule-info strong {
+    font-size: 14px;
+}
+
+.schedule-info small {
+    font-size: 12px;
+    color: #62766a;
+}
+
+.schedule-divider {
+    height: 1px;
+    background: #dce5dc;
+    margin: 12px 0;
+}
+
+.schedule-time {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+#home-pre-time,
+#home-post-time {
+    font-size: 17px;
+    color: #24583e;
+}
+
+#home-next-day {
+    font-size: 11px;
+    color: #62766a;
+}
+
+#home-next-day[hidden] {
+    display: none;
+}
+/* Meal planner validation */
+.next-day-option { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 14px; }
+.next-day-option input { width: 18px; height: 18px; margin: 0; accent-color: #24583e; flex-shrink: 0; }
+#meal-interval:not(:empty) { background: #e1eee3; color: #24583e; padding: 14px; border-radius: 12px; font-weight: 600; margin: 12px 0; }
+#plan-feedback { font-size: 14px; line-height: 1.5; padding: 10px; border-radius: 8px; }
+#plan-feedback:empty { display: none; }
+.plan-error { color: #a32626; background: #fce8e8; }
+.plan-warning { color: #926000; background: #fff3d6; }
+.plan-success { color: #24583e; background: #e8f3e8; }
+#save-plan:disabled { opacity: .45; cursor: not-allowed; }
