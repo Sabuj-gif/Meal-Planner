@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Workout Meals — Prototype</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <header class="topbar">
+        <small>WORKOUT MEALS</small>
+        <details id="menu" class="overflow-menu">
+            <summary aria-label="More options">⋮</summary>
+            <div class="menu-items">
+                <button onclick="show('plan')">Meal planner & reminders</button>
+                <button onclick="show('about')">About this app</button>
+            </div>
+        </details>
+    </header>
+    <section id="home-screen">
+        <h1>Fuel your workout</h1>
+        <p>Eat better. Train better.</p>
+        <button class="hero" onclick="browse('Pre')">
+            <strong>Pre-workout meals →</strong>Find something to eat before exercise
+        </button>
+        <button class="hero post" onclick="browse('Post')">
+            <strong>Post-workout meals →</strong>Find meals for recovery
+        </button>
+        <h2>Fitness goals</h2>
+        <div class="goalgrid" id="goals"></div>
+        <h2>Exercise types</h2>
+        <div class="goalgrid" id="exercises"></div>
+    </section>
+    <section id="explore-screen" hidden>
+        <h1>Explore nutrition</h1>
+        <form id="explore-search">
+            <label for="food-search">Search foods</label>
+            <input id="food-search" type="search" placeholder="Meals, foods, supplements...">
+            <button class="primary">Search</button>
+        </form>
+        <h2>Food categories</h2>
+        <div class="goalgrid">
+            <button onclick="browse('Any','Any','Any','Meal')">🍲 Complete meals</button>
+            <button onclick="browse('Any','Any','Any','Food')">🥚 Individual foods</button>
+            <button onclick="browse('Any','Any','Any','Drink')">🥛 Drinks</button>
+            <button onclick="browse('Any','Any','Any','Supplement')">🥤 Supplements</button>
+        </div>
+        <button class="tile" onclick="browse()">Browse all foods →</button>
+    </section>
+    <section id="list-screen" hidden>
+        <button onclick="show(listOrigin)">← Back</button>
+        <h1 id="list-title">Meals</h1>
+        <form id="filters">
+            <div class="search-row">
+                <input name="query" type="search" aria-label="Search foods" placeholder="Search foods...">
+                <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="advanced-filters" onclick="toggleFilters()">☷ Filters</button>
+            </div>
+            <div class="timing-chips" aria-label="Meal timing">
+                <label><input type="radio" name="timing" value="Any" checked><span>All</span></label>
+                <label><input type="radio" name="timing" value="Pre"><span>Pre-workout</span></label>
+                <label><input type="radio" name="timing" value="Post"><span>Post-workout</span></label>
+            </div>
+            <div id="active-filters" aria-live="polite"></div>
+            <div id="advanced-filters" class="panel" hidden>
+                <h2>Refine results</h2>
+                <div class="filters">
+                    <label>Fitness goal<select name="goal" id="goal-filter"></select></label>
+                    <label>Exercise type<select name="exercise" id="exercise-filter"></select></label>
+                    <label>Food type<select name="type"><option>Any</option><option>Meal</option><option>Food</option><option>Drink</option><option>Supplement</option></select></label>
+                    <label>Max prep time<select name="time"><option>Any</option><option>5</option><option>10</option><option>15</option><option>30</option></select></label>
+                    <label>Nutrition<select name="tag"><option>Any</option><option>High protein</option><option>Carbohydrate-rich</option><option>Balanced</option></select></label>
+                    <label>Diet<select name="diet"><option>Any</option><option>Vegetarian</option><option>Vegan</option></select></label>
+                </div>
+                <div class="filter-actions">
+                    <button type="button" onclick="resetFilters()">Reset filters</button>
+                    <button type="button" class="primary" onclick="toggleFilters(false)">Done</button>
+                </div>
+            </div>
+        </form>
+        <div id="results"></div>
+    </section>
+    <section id="detail-screen" hidden>
+        <button id="back">← Back</button>
+        <div id="meal-icon" class="meal-icon"></div>
+        <h1 id="meal-name"></h1>
+        <p id="meal-summary" class="muted"></p>
+        <button class="primary" id="savebtn"></button>
+        <div class="panel" id="nutrition-panel">
+            <h2>Nutrition facts</h2>
+            <label>Amount<select id="nutrition-unit"><option value="100">Per 100 g</option><option value="serving">Per serving</option></select></label>
+            <div id="nutrition-values"></div>
+            <small>Illustrative estimates for prototype testing. Actual values vary.</small>
+        </div>
+        <div class="panel" id="supplement-panel" hidden><h2>Product information & precautions</h2><p id="supplement-info"></p></div>
+        <div class="panel"><h2>Why this item?</h2><p id="why"></p><small>General guidance, not individualized advice.</small></div>
+        <div class="panel"><strong>Suggested goals and exercise types</strong><p id="meal-goals"></p><small>Illustrative categories, not personalized recommendations. Goals and exercise types can overlap.</small></div>
+        <div id="recipe-instructions">
+            <h2>Ingredients · 1 serving</h2><ul id="ingredients"></ul>
+            <h2>Preparation</h2><ol id="steps"></ol>
+        </div>
+        <button onclick="show('guide')">Read nutrition guide →</button>
+    </section>
+    <section id="saved-screen" hidden>
+        <h1>Saved items</h1><div id="saved-meals"></div>
+    </section>
+    <section id="guide-screen" hidden>
+        <h1>Nutrition guide</h1><p>Simple explanations to help you choose.</p>
+        <div class="panel"><strong>Fitness goals</strong><p>Muscle gain requires adequate energy and protein. Cutting depends on overall energy balance. Cardio fueling depends on duration and intensity. Flexibility does not require a special diet.</p></div>
+        <details class="panel"><summary>Carbohydrates</summary><p>Provide energy for exercise. Examples: oats, rice, fruit.</p></details>
+        <details class="panel"><summary>Protein</summary><p>Supports muscle repair and recovery. Examples: yogurt, chicken, beans.</p></details>
+        <details class="panel"><summary>Fats</summary><p>Provide energy and support normal body functions. Larger fatty meals may take longer to digest.</p></details>
+        <details class="panel"><summary>Hydration</summary><p>Drink water regularly and adjust for exercise duration and conditions.</p></details>
+        <div class="panel"><strong>Further reading</strong><p><a href="https://www.eatright.org/" target="_blank" rel="noopener">Academy of Nutrition and Dietetics</a></p><small>Illustrative content, not a validated nutrition database.</small></div>
+    </section>
+    <section id="plan-screen" hidden>
+        <h1>Meal planning</h1><p>Choose your preferred meal times.</p>
+        <form id="meal-plan">
+            <label>Pre-workout meal time<input name="pre" type="time" required value="16:30"></label>
+            <label>Post-workout meal time<input name="post" type="time" required value="19:30"></label>
+            <button class="primary">Save meal plan</button>
+        </form>
+        <p class="muted">Prototype only: no actual notifications are sent.</p>
+    </section>
+    <section id="about-screen" hidden><h1>About this app</h1><p>Workout Meals is an interactive nutrition prototype. Nutrition estimates are illustrative, not verified or personalized. Meal reminders are simulated.</p><button onclick="show('home')">Back to home</button></section>
+    <p id="notice" role="status"></p>
+</main>
+<nav>
+    <button id="home" onclick="show('home')">⌂ Home</button>
+    <button id="explore" onclick="show('explore')">◈ Explore</button>
+    <button id="guide" onclick="show('guide')">▤ Guide</button>
+    <button id="saved" onclick="show('saved')">♡ Saved</button>
+</nav>
+<script src="meals.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

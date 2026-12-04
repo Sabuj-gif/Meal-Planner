@@ -1,0 +1,267 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e8eee9;
+  font: 16px system-ui;
+  color: #20352b;
+}
+
+main {
+  max-width: 440px;
+  margin: auto;
+  background: #fafbf8;
+  min-height: 100vh;
+  padding: 24px 20px 100px;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 12px 0;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+p {
+  line-height: 1.5;
+}
+
+button,input,select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid #c9d8cd;
+  background: white;
+  color: #20352b;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+button:hover {
+  background: #e1eee3;
+}
+
+button:focus-visible,input:focus-visible,select:focus-visible {
+  outline: 3px solid #bd7825;
+}
+
+.hero {
+  background: #24583e;
+  color: white;
+  border: 0;
+  text-align: left;
+  width: 100%;
+  margin: 8px 0;
+  padding: 24px;
+}
+
+.hero:hover {
+  background: #326e50;
+}
+
+.hero strong {
+  font-size: 22px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.tile {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  gap: 14px;
+  align-items: center;
+  margin: 10px 0;
+  padding: 16px;
+}
+
+.emoji {
+  font-size: 36px;
+  background: #edf3e9;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.muted {
+  color: #53685b;
+  font-size: 14px;
+}
+
+.tile strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px,100%);
+  display: flex;
+  background: white;
+  border-top: 1px solid #c9d8cd;
+  padding: 10px;
+  gap: 6px;
+}
+
+nav button {
+  flex: 1;
+  border: 0;
+}
+
+nav button.active {
+  background: #dcebdd;
+  font-weight: bold;
+}
+
+input,select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b7c8bb;
+  border-radius: 8px;
+  background: white;
+  margin: 5px 0 12px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.goalgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.goalgrid button {
+  text-align: left;
+  min-height: 110px;
+}
+
+.goalgrid strong {
+  display: block;
+  margin: 6px 0;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #d5dfd5;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.primary {
+  background: #24583e;
+  color: white;
+  width: 100%;
+}
+
+.primary:hover {
+  background: #326e50;
+}
+
+small {
+  color: #53685b;
+}
+
+a {
+  color: #24583e;
+}
+
+#notice {
+  min-height: 20px;
+  color: #24583e;
+  font-weight: bold;
+}
+
+li {
+  margin: 8px 0;
+}
+
+
+.meal-icon {
+  font-size: 76px;
+  text-align: center;
+  padding: 20px;
+  background: #e6eee2;
+  border-radius: 16px;
+  margin-top: 16px;
+}
+
+.goal-icon { font-size: 26px; }
+.arrow { margin-left: auto; }
+
+[hidden] { display: none !important; }
+.macros { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.macros dt, .macros dd { margin: 0; padding: 8px 0; border-bottom: 1px solid #d5dfd5; }
+.macros dd { font-weight: 700; text-align: right; }
+
+/* Compact home layout; scrolling remains available. */
+main { padding: 14px 18px 78px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; }
+.topbar small { font-weight: 700; letter-spacing: .06em; }
+.overflow-menu { position: relative; }
+.overflow-menu summary { list-style: none; cursor: pointer; font-size: 26px; width: 44px; height: 44px; text-align: center; }
+.overflow-menu summary::-webkit-details-marker { display: none; }
+.menu-items { position: absolute; right: 0; top: 44px; width: 230px; padding: 6px; background: white; border: 1px solid #c9d8cd; border-radius: 12px; box-shadow: 0 5px 18px #20352b20; z-index: 5; }
+.menu-items button { display: block; width: 100%; text-align: left; border: 0; }
+#home-screen h1 { margin: 4px 0; }
+#home-screen > p { margin: 0 0 8px; color: #53685b; }
+#home-screen h2 { font-size: 19px; margin: 12px 0 6px; }
+#home-screen .hero { padding: 13px 15px; margin: 4px 0; font-size: 14px; }
+#home-screen .hero strong { font-size: 19px; margin-bottom: 3px; }
+.hero.post { background: #dcebdd; color: #20352b; }
+.hero.post:hover { background: #cce2cf; }
+#home-screen .goalgrid { margin: 0; gap: 8px; }
+#home-screen .goalgrid button { min-height: 0; padding: 9px 10px; }
+#home-screen .goalgrid strong { font-size: 14px; margin: 3px 0; }
+#home-screen .goalgrid small { font-size: 12px; line-height: 1.3; display: block; }
+#home-screen .goal-icon { font-size: 22px; }
+#goals button:nth-child(2) { background: #e1eee3; }
+#exercises { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#exercises button { text-align: center; overflow-wrap: anywhere; }
+#exercises button strong { font-size: 12px !important; }
+#notice:empty { display: none; }
+nav { padding: 7px 5px max(7px, env(safe-area-inset-bottom)); gap: 3px; }
+nav button { padding: 12px 3px; min-height: 44px; font-size: 14px; }
+@media (max-width: 350px) { main { padding-inline: 12px; } }
+
+/* Compact discovery controls; advanced filters are optional. */
+#list-screen > button { padding: 8px 12px; min-height: 44px; }
+#list-title { font-size: 25px; margin: 10px 0 12px; }
+.search-row { display: flex; gap: 8px; align-items: center; }
+.search-row input { flex: 1; min-width: 0; margin: 0; min-height: 44px; }
+.search-row button { white-space: nowrap; min-height: 44px; }
+.timing-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.timing-chips label { position: relative; cursor: pointer; }
+.timing-chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.timing-chips span { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 24px; background: #e8eee7; }
+.timing-chips input:checked + span { background: #24583e; color: white; }
+.timing-chips input:focus-visible + span { outline: 3px solid #bd7825; }
+#active-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+#active-filters button { background: #e1eee3; padding: 6px 10px; font-size: 13px; min-height: 36px; border-radius: 20px; }
+#advanced-filters h2 { margin: 0 0 10px; font-size: 18px; }
+#advanced-filters select { min-width: 0; margin-bottom: 4px; }
+#advanced-filters label { min-width: 0; }
+.filter-actions { display: flex; gap: 8px; margin-top: 12px; }
+.filter-actions button { flex: 1; }
+#results h2 { font-size: 17px; margin: 14px 0 8px; }
+#results .tile { padding: 12px; gap: 10px; margin: 8px 0; }
+#results .emoji { font-size: 28px; padding: 9px; }
+#results .tile strong { margin-bottom: 3px; }
