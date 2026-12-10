@@ -435,3 +435,103 @@ nav button { padding: 12px 3px; min-height: 44px; font-size: 14px; }
 .schedule-status { font-size: 13px; color: #53685b; margin: 0 0 12px; }
 .clear-plan { width: 100%; margin-top: 10px; color: #a32626; border-color: #d8aaaa; }
 .clear-plan:disabled { opacity: .45; cursor: not-allowed; }
+
+/* V8: beginner-friendly Nutrition Guide (existing navigation) */
+.guide-intro { background: #e7f0e7; border-left: 4px solid #24583e; border-radius: 12px; padding: 16px; margin: 18px 0; }
+.guide-intro p { margin: 7px 0 0; font-size: 15px; }
+.guide-topics { display: grid; gap: 10px; }
+.guide-topic { border: 1px solid #c9d8cd; border-radius: 12px; background: white; overflow: hidden; }
+.guide-topic summary { display: flex; align-items: center; gap: 12px; padding: 15px 12px; cursor: pointer; list-style: none; min-height: 72px; }
+.guide-topic summary::-webkit-details-marker { display: none; }
+.guide-topic summary::after { content: '+'; margin-left: auto; font-size: 22px; color: #24583e; flex-shrink: 0; }
+.guide-topic[open] summary::after { content: '−'; }
+.guide-topic[open] summary { background: #f0f5ef; border-bottom: 1px solid #dce5dc; }
+.guide-topic summary:hover { background: #edf3e9; }
+.guide-topic summary:focus-visible { outline: 3px solid #bd7825; outline-offset: -4px; }
+.guide-topic summary strong, .guide-topic summary small { display: block; }
+.guide-topic summary small { color: #53685b; font-size: 12px; margin-top: 4px; line-height: 1.4; }
+.guide-number { display: grid; place-items: center; width: 35px; height: 35px; background: #e7f0e7; border-radius: 10px; color: #24583e; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+.guide-content { padding: 0 16px 16px; font-size: 15px; }
+.guide-content h3 { font-size: 15px; margin: 16px 0 4px; }
+.guide-content h3 + p { margin-top: 0; }
+.guide-example { background: #f0f5ef; padding: 12px; border-radius: 8px; }
+.guide-action { width: 100%; color: #24583e; font-weight: 600; }
+.guide-goals { margin-top: 16px; }
+.guide-goals h2 { font-size: 18px; margin: 0; }
+.guide-references { margin-top: 12px; }
+.guide-content a { color: #24583e; overflow-wrap: anywhere; }
+.guide-disclaimer { margin-top: 16px; }
+
+/* Nutrition Guide card design */
+
+.guide-topics {
+    display: grid;
+    gap: 12px;
+}
+
+.guide-topic {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.guide-topic summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    min-height: 72px;
+    box-sizing: border-box;
+    cursor: pointer;
+    list-style: none;
+}
+
+.guide-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.guide-topic summary strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.guide-topic summary small {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    color: #666666;
+    line-height: 1.4;
+}
+
+.guide-topic summary::after {
+    content: '\203A';
+    margin-left: auto;
+    font-size: 24px;
+    font-weight: 400;
+    color: #777777;
+    transition: transform 0.2s ease;
+}
+
+.guide-topic[open] summary::after {
+    content: '\203A';
+    transform: rotate(90deg);
+}
+
+.guide-topic summary:hover {
+    background: #f8f9fa;
+}
+
+.guide-topic[open] summary {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+}
