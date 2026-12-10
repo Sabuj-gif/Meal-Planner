@@ -1,19 +1,13 @@
-# Workout Meals V8
-Open index.html with VS Code Live Server or a browser. No dependencies.
+# Workout Meals — Seminar 4 update
 
-- index.html: screens and controls
-- style.css: appearance
-- meals.js: sample foods, nutrition estimates and categories
-- script.js: navigation, filtering and interactions
+Open the project folder in VS Code and run index.html with Live Server (or `python3 -m http.server 8000`). A web server is required for loading local JSON files. No API key, framework or backend is needed. GitHub Pages also supports these relative paths.
 
-18 sample items: 8 recipes, 6 foods, 3 supplements and 1 drink. Nutrition values are illustrative estimates, not verified recipe calculations or brand labels. Serving weights are examples. Supplement information is educational, not dosage advice. Goal and exercise tags are illustrative, not personalized. Saved items and plans persist in localStorage in the same browser and site, when storage is available. Reminders are simulated.
+## Changes
+- index.html: existing Guide now has seven expandable educational topics and compact emoji icons, including a black text question mark. The existing educational content, goal guidance, sources, other screens, and four navigation tabs are retained. The header includes a language selector and translatable text/attributes.
+- style.css: black header and navigation, yellow accents, light grey background, white cards. Focus styles and responsive layout retained.
+- i18n.js: fetches a local language dictionary, updates text and accessibility labels, sets HTML lang, remembers choice in localStorage, and falls back to original English on missing translation keys.
+- translations/en.json, sv.json, bn.json: English, Swedish and Bengali UI text, Guide, recipe names, explanations, ingredients, preparation steps and supplement precautions. Reference titles remain in their original language.
+- script.js: dynamic text is translated, search recognizes English and selected-language meal names, filter values and saved IDs stay language-independent, and switching language refreshes content without resetting the meal plan form.
+- meals.js: unchanged food data, meal IDs and illustrative nutrition values.
 
-V5: compact home, dedicated Explore tab, overflow menu for planning, and preserved nutrition data.
-
-V5: compact search, meal timing chips, removable active filters, collapsible advanced filters and contextual results titles. Filters update immediately; Done closes the panel.
-
-V7: redesigned homepage with saved meal schedule, direct planner access, persistent favorites and meal plans, same-day time validation, overnight scheduling, and interval feedback. The 1–4 hour interval is a prototype scheduling suggestion, not a medical rule. No plan is displayed until saved.
-
-V7.1: dated one-off schedules, automatic ended status, confirmed manual clearing, and live status refresh. Older time-only plans must be recreated because their date is unknown. Ended schedules remain visible until cleared or replaced. Favorites are preserved.
-
-V8 (Seminar 4): expanded the existing Guide tab into seven accessible, expandable educational topics. Retains the original macronutrient, hydration and fitness-goal explanations; adds general healthy eating, optional workout meal timing, practical examples, supplement precautions and credible source links. Other screens, meal data, navigation and localStorage keys remain unchanged. No new navigation button or external dependency.
+Meal planning remains optional. Existing planner accepts any positive interval with warnings outside the suggested 1–4 hour window; reminders are simulated, not actual notifications. Nutrition content and data are educational, not personalized advice. Swedish and Bengali translations should be reviewed by fluent speakers before formal release. Browser-native date/time and confirmation controls may follow browser/OS language.

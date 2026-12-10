@@ -1,274 +1,258 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Workout Meals — Prototype</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="Workout Meals — Prototype">Workout Meals — Prototype</title>
+<link href="style.css" rel="stylesheet"/>
 </head>
 <body>
 <main>
-    <header class="topbar">
-        <small>WORKOUT MEALS</small>
-        <details id="menu" class="overflow-menu">
-            <summary aria-label="More options">⋮</summary>
-            <div class="menu-items">
-                <button onclick="show('plan')">Meal planner & reminders</button>
-                <button onclick="show('about')">About this app</button>
-            </div>
-        </details>
-    </header>
-    <section id="home-screen">
-    <h1>Fuel your workout</h1>
-    <p>Eat better. Train better.</p>
-
-    <button class="hero" onclick="browse('Pre')">
-        <span class="hero-icon">⚡</span>
-
-        <span class="hero-content">
-            <strong>Pre-workout meals</strong>
-            <span>Find something to eat before exercise</span>
-        </span>
-
-        <span class="hero-arrow">→</span>
-    </button>
-
-    <button class="hero post" onclick="browse('Post')">
-        <span class="hero-icon">🍽️</span>
-
-        <span class="hero-content">
-            <strong>Post-workout meals</strong>
-            <span>Find meals for recovery</span>
-        </span>
-
-        <span class="hero-arrow">→</span>
-    </button>
-
-    <h2>Fitness goals</h2>
-    <div class="goalgrid" id="goals"></div>
-
-    <h2>Exercise types</h2>
-    <div class="goalgrid" id="exercises"></div>
-
-    <div class="schedule-heading">
-        <h2>Your meal schedule</h2>
-
-        <button class="edit-plan" onclick="show('plan')">
+<header class="topbar">
+<small id="header-title"><span data-i18n="WORKOUT MEALS">WORKOUT MEALS</span></small>
+<label class="language-control"><span aria-hidden="true">🌐</span><select aria-label="Language" data-i18n-aria-label="Language" id="language-select"><option lang="en" value="en">English</option><option lang="sv" value="sv">Svenska</option><option lang="bn" value="bn">বাংলা</option></select></label><details class="overflow-menu" id="menu">
+<summary aria-label="More options" data-i18n-aria-label="More options">⋮</summary>
+<div class="menu-items">
+<button data-i18n="Meal planner &amp; reminders" onclick="show('plan')">Meal planner &amp; reminders</button>
+<button data-i18n="About this app" onclick="show('about')">About this app</button>
+</div>
+</details>
+</header>
+<section id="home-screen">
+<h1><span data-i18n="Fuel your workout">Fuel your workout</span></h1>
+<p><span data-i18n="Eat better. Train better.">Eat better. Train better.</span></p>
+<button class="hero" onclick="browse('Pre')">
+<span class="hero-icon">⚡</span>
+<span class="hero-content">
+<strong><span data-i18n="Pre-workout meals">Pre-workout meals</span></strong>
+<span><span data-i18n="Find something to eat before exercise">Find something to eat before exercise</span></span>
+</span>
+<span class="hero-arrow">→</span>
+</button>
+<button class="hero post" onclick="browse('Post')">
+<span class="hero-icon">🍽️</span>
+<span class="hero-content">
+<strong><span data-i18n="Post-workout meals">Post-workout meals</span></strong>
+<span><span data-i18n="Find meals for recovery">Find meals for recovery</span></span>
+</span>
+<span class="hero-arrow">→</span>
+</button>
+<h2><span data-i18n="Fitness goals">Fitness goals</span></h2>
+<div class="goalgrid" id="goals"></div>
+<h2><span data-i18n="Exercise types">Exercise types</span></h2>
+<div class="goalgrid" id="exercises"></div>
+<div class="schedule-heading">
+<h2><span data-i18n="Your meal schedule">Your meal schedule</span></h2>
+<button class="edit-plan" onclick="show('plan')">
             Edit plan →
         </button>
-    </div>
-
-    <div class="schedule-card">
-        <p id="home-plan-status" class="schedule-status" role="status"></p>
-        <div class="schedule-row">
-            <span class="schedule-icon">◷</span>
-
-            <div class="schedule-info">
-                <strong>Pre-workout meal</strong>
-                <small>Before exercise</small>
-            </div>
-
-            <strong id="home-pre-time">--:--</strong>
-        </div>
-
-        <div class="schedule-divider"></div>
-
-        <div class="schedule-row">
-            <span class="schedule-icon">◷</span>
-
-            <div class="schedule-info">
-                <strong>Post-workout meal</strong>
-                <small>After exercise</small>
-            </div>
-
-            <div class="schedule-time">
-                <strong id="home-post-time">--:--</strong>
-                <small id="home-next-day" hidden>+1 day</small>
-            </div>
-        </div>
-    </div>
+</div>
+<div class="schedule-card">
+<p class="schedule-status" id="home-plan-status" role="status"></p>
+<div class="schedule-row">
+<span class="schedule-icon">◷</span>
+<div class="schedule-info">
+<strong><span data-i18n="Pre-workout meal">Pre-workout meal</span></strong>
+<small><span data-i18n="Before exercise">Before exercise</span></small>
+</div>
+<strong id="home-pre-time">--:--</strong>
+</div>
+<div class="schedule-divider"></div>
+<div class="schedule-row">
+<span class="schedule-icon">◷</span>
+<div class="schedule-info">
+<strong><span data-i18n="Post-workout meal">Post-workout meal</span></strong>
+<small><span data-i18n="After exercise">After exercise</span></small>
+</div>
+<div class="schedule-time">
+<strong id="home-post-time">--:--</strong>
+<small hidden="" id="home-next-day"><span data-i18n="+1 day">+1 day</span></small>
+</div>
+</div>
+</div>
 </section>
-    <section id="explore-screen" hidden>
-        <h1>Explore nutrition</h1>
-        <form id="explore-search">
-            <label for="food-search">Search foods</label>
-            <input id="food-search" type="search" placeholder="Meals, foods, supplements...">
-            <button class="primary">Search</button>
-        </form>
-        <h2>Food categories</h2>
-        <div class="goalgrid">
-            <button onclick="browse('Any','Any','Any','Meal')">🍲 Complete meals</button>
-            <button onclick="browse('Any','Any','Any','Food')">🥚 Individual foods</button>
-            <button onclick="browse('Any','Any','Any','Drink')">🥛 Drinks</button>
-            <button onclick="browse('Any','Any','Any','Supplement')">🥤 Supplements</button>
-        </div>
-        <button class="tile" onclick="browse()">Browse all foods →</button>
-    </section>
-    <section id="list-screen" hidden>
-        <button onclick="show(listOrigin)">← Back</button>
-        <h1 id="list-title">Meals</h1>
-        <form id="filters">
-            <div class="search-row">
-                <input name="query" type="search" aria-label="Search foods" placeholder="Search foods...">
-                <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="advanced-filters" onclick="toggleFilters()">☷ Filters</button>
-            </div>
-            <div class="timing-chips" aria-label="Meal timing">
-                <label><input type="radio" name="timing" value="Any" checked><span>All</span></label>
-                <label><input type="radio" name="timing" value="Pre"><span>Pre-workout</span></label>
-                <label><input type="radio" name="timing" value="Post"><span>Post-workout</span></label>
-            </div>
-            <div id="active-filters" aria-live="polite"></div>
-            <div id="advanced-filters" class="panel" hidden>
-                <h2>Refine results</h2>
-                <div class="filters">
-                    <label>Fitness goal<select name="goal" id="goal-filter"></select></label>
-                    <label>Exercise type<select name="exercise" id="exercise-filter"></select></label>
-                    <label>Food type<select name="type"><option>Any</option><option>Meal</option><option>Food</option><option>Drink</option><option>Supplement</option></select></label>
-                    <label>Max prep time<select name="time"><option>Any</option><option>5</option><option>10</option><option>15</option><option>30</option></select></label>
-                    <label>Nutrition<select name="tag"><option>Any</option><option>High protein</option><option>Carbohydrate-rich</option><option>Balanced</option></select></label>
-                    <label>Diet<select name="diet"><option>Any</option><option>Vegetarian</option><option>Vegan</option></select></label>
-                </div>
-                <div class="filter-actions">
-                    <button type="button" onclick="resetFilters()">Reset filters</button>
-                    <button type="button" class="primary" onclick="toggleFilters(false)">Done</button>
-                </div>
-            </div>
-        </form>
-        <div id="results"></div>
-    </section>
-    <section id="detail-screen" hidden>
-        <button id="back">← Back</button>
-        <div id="meal-icon" class="meal-icon"></div>
-        <h1 id="meal-name"></h1>
-        <p id="meal-summary" class="muted"></p>
-        <button class="primary" id="savebtn"></button>
-        <div class="panel" id="nutrition-panel">
-            <h2>Nutrition facts</h2>
-            <label>Amount<select id="nutrition-unit"><option value="100">Per 100 g</option><option value="serving">Per serving</option></select></label>
-            <div id="nutrition-values"></div>
-            <small>Illustrative estimates for prototype testing. Actual values vary.</small>
-        </div>
-        <div class="panel" id="supplement-panel" hidden><h2>Product information & precautions</h2><p id="supplement-info"></p></div>
-        <div class="panel"><h2>Why this item?</h2><p id="why"></p><small>General guidance, not individualized advice.</small></div>
-        <div class="panel"><strong>Suggested goals and exercise types</strong><p id="meal-goals"></p><small>Illustrative categories, not personalized recommendations. Goals and exercise types can overlap.</small></div>
-        <div id="recipe-instructions">
-            <h2>Ingredients · 1 serving</h2><ul id="ingredients"></ul>
-            <h2>Preparation</h2><ol id="steps"></ol>
-        </div>
-        <button onclick="show('guide')">Read nutrition guide →</button>
-    </section>
-    <section id="saved-screen" hidden>
-        <h1>Saved items</h1><div id="saved-meals"></div>
-    </section>
-    <section id="guide-screen" hidden>
-        <h1>Nutrition guide</h1>
-        <p>Understand how food supports health, exercise and recovery. No previous knowledge needed.</p>
-        <div class="guide-intro">
-            <strong>Start with the basics</strong>
-            <p>You do not need a special workout meal or supplement to be healthy. Balanced everyday eating comes first. Open any topic below to learn at your own pace.</p>
-        </div>
-        <div class="guide-topics">
-            <details class="guide-topic">
-                <summary><span class="guide-icon">📖</span><span><strong>Nutrition fundamentals</strong><small>Energy, protein, carbohydrates, fats and water</small></span></summary>
-                <div class="guide-content">
-                    <p>Food supplies energy and nutrients for everyday activities, whether or not you exercise.</p>
-                    <h3>Carbohydrates</h3><p>Provide energy for exercise and daily activities. Examples include oats, rice, wholegrain bread and fruit.</p>
-                    <h3>Protein</h3><p>Supports muscle repair and recovery, as well as other body functions. Examples include yogurt, chicken, eggs and beans.</p>
-                    <h3>Fats</h3><p>Provide energy and support normal body functions. Choose unsaturated sources such as nuts, seeds and olive oil more often. Larger fatty meals may take longer to digest.</p>
-                    <h3>Calories and hydration</h3><p>Calories measure energy, not food quality. Drink water regularly and adjust for exercise duration, sweating and weather.</p>
-                    <p class="guide-example"><strong>Example:</strong> Rice, beans, vegetables and a little olive oil provide a mixture of nutrients.</p>
-                </div>
-            </details>
-            <details class="guide-topic">
-                <summary><span class="guide-icon">🥗</span><span><strong>Healthy eating &amp; fat loss</strong><small>Balanced habits, even if you do not exercise</small></span></summary>
-                <div class="guide-content">
-                    <p>Healthy eating is not simply eating less or avoiding all fat. A varied diet supplies enough energy, protein, fibre, vitamins and minerals.</p>
-                    <p>For adults seeking fat loss, a sustained energy deficit is relevant, but extreme restriction is unnecessary and can be harmful. Focus on realistic habits rather than skipping meals.</p>
-                    <p class="guide-example"><strong>Example:</strong> Choose water more often instead of sugary drinks and include vegetables, whole grains and a protein source in meals.</p>
-                    <p>Individual health needs differ. A dietitian can help with personalized guidance.</p>
-                </div>
-            </details>
-            <details class="guide-topic">
-                <summary><span class="guide-icon" style="color: #000; font-weight: bold;">?</span><span><strong>Do I need workout meals?</strong><small>When meal timing matters — and when it does not</small></span></summary>
-                <div class="guide-content">
-                    <p>Not necessarily. For many recreational exercisers, regular balanced meals, enough daily protein and adequate hydration are sufficient. You do not need to label meals as pre- or post-workout.</p>
-                    <p>Planning may help if you train for a long time, exercise intensely, feel hungry before exercise or have another training session soon afterwards.</p>
-                    <p class="guide-example"><strong>Example:</strong> If you ate lunch recently and feel comfortable during a short gym session, you may not need an extra snack. Your usual dinner can serve as your recovery meal.</p>
-                    <p>The meal planner is an optional convenience, not a nutritional requirement.</p>
-                </div>
-            </details>
-            <details class="guide-topic">
-                <summary><span class="guide-icon">⚡</span><span><strong>Pre-workout nutrition</strong><small>Fuel for comfortable exercise</small></span></summary>
-                <div class="guide-content">
-                    <p>A pre-workout meal or snack can provide energy when needed. Carbohydrate-rich foods are useful fuel, especially for longer or harder sessions.</p>
-                    <p>Allow more digestion time for larger meals. If you are hungry shortly before exercise, a small familiar snack may be easier to tolerate. There is no single timing rule for everyone.</p>
-                    <p class="guide-example"><strong>Example:</strong> A banana or toast can be a convenient snack; a normal meal earlier in the day may be enough.</p>
-                    <button class="guide-action" onclick="browse('Pre')">Explore pre-workout meals &rarr;</button>
-                </div>
-            </details>
-            <details class="guide-topic">
-                <summary><span class="guide-icon">🏋️</span><span><strong>Post-workout nutrition</strong><small>Recovery and replenishing energy</small></span></summary>
-                <div class="guide-content">
-                    <p>Protein supports muscle repair, carbohydrates replenish used energy stores, and fluids help replace sweat losses. Overall daily intake matters more than a rigid meal deadline for most casual exercisers.</p>
-                    <p>Eating sooner can be useful after a demanding session, particularly if you have not eaten for a while or need to recover for another session soon.</p>
-                    <p class="guide-example"><strong>Example:</strong> Yogurt with fruit, or a regular dinner with rice, vegetables and beans or chicken, can support recovery.</p>
-                    <button class="guide-action" onclick="browse('Post')">Explore post-workout meals &rarr;</button>
-                </div>
-            </details>
-            <details class="guide-topic">
-                <summary><span class="guide-icon">💊</span><span><strong>Understanding supplements</strong><small>Protein powder, creatine and their limitations</small></span></summary>
-                <div class="guide-content">
-                    <p>Supplements are optional. Protein powder can be convenient, but ordinary food can provide protein. Creatine can support repeated high-intensity exercise in some people, but it does not replace training or a balanced diet.</p>
-                    <p>Pre-workout products may contain stimulants such as caffeine. Ingredients and effects vary; check labels and avoid assuming that more is better. Seek professional advice if you have a health condition or take medication.</p>
-                </div>
-            </details>
-            <details class="guide-topic">
-                <summary><span class="guide-icon">💡</span><span><strong>Common nutrition myths</strong><small>What is true, and what is not?</small></span></summary>
-                <div class="guide-content">
-                    <h3>All fats are bad.</h3><p>False. The body needs dietary fat; its type and amount matter.</p>
-                    <h3>Everyone needs a protein shake after exercise.</h3><p>False. A regular meal can meet your needs.</p>
-                    <h3>Eating less is always healthier.</h3><p>False. Adequate energy and a varied diet are important.</p>
-                    <h3>Meal timing alone causes fat loss.</h3><p>False. Overall eating habits and energy balance matter.</p>
-                </div>
-            </details>
-        </div>
-        <div class="panel guide-goals"><h2>Nutrition for different goals</h2><p>Muscle gain requires adequate energy and protein. Cutting depends on overall energy balance. Cardio fueling depends on duration and intensity. Flexibility does not require a special diet.</p></div>
-        <details class="guide-topic guide-references">
-            <summary><span class="guide-number">+</span><span><strong>Sources &amp; further reading</strong><small>Evidence behind this guide</small></span></summary>
-            <div class="guide-content">
-                <p><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener noreferrer">World Health Organization — Healthy diet</a><br><small>Balanced nutrition, dietary fats and sugars.</small></p>
-                <p><a href="https://pubmed.ncbi.nlm.nih.gov/28919842/" target="_blank" rel="noopener noreferrer">ISSN position stand: nutrient timing (2017)</a><br><small>Exercise nutrition and the role of meal timing.</small></p>
-                <p><a href="https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-Consumer/" target="_blank" rel="noopener noreferrer">NIH — Exercise and athletic performance supplements</a><br><small>Evidence and precautions for supplements.</small></p>
-                <p><a href="https://www.eatright.org/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics</a></p>
-            </div>
-        </details>
-        <p class="muted guide-disclaimer">General education, not personalized medical or dietary advice. The app’s nutrition estimates are illustrative, not a validated nutrition database.</p>
-    </section>
-    <section id="plan-screen" hidden>
-        <h1>Meal planning</h1><p>Choose your preferred meal times.</p>
-        <p id="planner-status" class="schedule-status" role="status"></p>
-        <form id="meal-plan">
-            <label>Pre-workout meal date<input name="date" type="date" required></label>
-            <label>Pre-workout meal time<input name="pre" type="time" required value="16:30"></label>
-            <label>Post-workout meal time<input name="post" type="time" required value="19:30"></label>
-            <label class="next-day-option"><input name="nextDay" type="checkbox"> Post-workout meal is the next day</label>
-            <div id="meal-interval"></div>
-            <p id="plan-feedback" role="status"></p>
-            <button id="save-plan" class="primary" type="submit">Save meal plan</button>
-        </form>
-        <button id="clear-plan" class="clear-plan" type="button">Clear meal plan</button>
-        <p class="muted">Prototype only: no actual notifications are sent.</p>
-    </section>
-    <section id="about-screen" hidden><h1>About this app</h1><p>Workout Meals is an interactive nutrition prototype. Nutrition estimates are illustrative, not verified or personalized. Meal reminders are simulated.</p><button onclick="show('home')">Back to home</button></section>
-    <p id="notice" role="status"></p>
+<section hidden="" id="explore-screen">
+<h1><span data-i18n="Explore nutrition">Explore nutrition</span></h1>
+<form id="explore-search">
+<label for="food-search"><span data-i18n="Search foods">Search foods</span></label>
+<input data-i18n-placeholder="Meals, foods, supplements..." id="food-search" placeholder="Meals, foods, supplements..." type="search"/>
+<button class="primary" data-i18n="Search">Search</button>
+</form>
+<h2><span data-i18n="Food categories">Food categories</span></h2>
+<div class="goalgrid">
+<button data-i18n="🍲 Complete meals" onclick="browse('Any','Any','Any','Meal')">🍲 Complete meals</button>
+<button data-i18n="🥚 Individual foods" onclick="browse('Any','Any','Any','Food')">🥚 Individual foods</button>
+<button data-i18n="🥛 Drinks" onclick="browse('Any','Any','Any','Drink')">🥛 Drinks</button>
+<button data-i18n="🥤 Supplements" onclick="browse('Any','Any','Any','Supplement')">🥤 Supplements</button>
+</div>
+<button class="tile" data-i18n="Browse all foods →" onclick="browse()">Browse all foods →</button>
+</section>
+<section hidden="" id="list-screen">
+<button data-i18n="← Back" onclick="show(listOrigin)">← Back</button>
+<h1 id="list-title"><span data-i18n="Meals">Meals</span></h1>
+<form id="filters">
+<div class="search-row">
+<input aria-label="Search foods" data-i18n-aria-label="Search foods" data-i18n-placeholder="Search foods..." name="query" placeholder="Search foods..." type="search"/>
+<button aria-controls="advanced-filters" aria-expanded="false" id="filter-toggle" onclick="toggleFilters()" type="button">☷ Filters</button>
+</div>
+<div aria-label="Meal timing" class="timing-chips" data-i18n-aria-label="Meal timing">
+<label><input checked="" name="timing" type="radio" value="Any"/><span><span data-i18n="All">All</span></span></label>
+<label><input name="timing" type="radio" value="Pre"/><span><span data-i18n="Pre-workout">Pre-workout</span></span></label>
+<label><input name="timing" type="radio" value="Post"/><span><span data-i18n="Post-workout">Post-workout</span></span></label>
+</div>
+<div aria-live="polite" id="active-filters"></div>
+<div class="panel" hidden="" id="advanced-filters">
+<h2><span data-i18n="Refine results">Refine results</span></h2>
+<div class="filters">
+<label><span data-i18n="Fitness goal">Fitness goal</span><select id="goal-filter" name="goal"></select></label>
+<label><span data-i18n="Exercise type">Exercise type</span><select id="exercise-filter" name="exercise"></select></label>
+<label><span data-i18n="Food type">Food type</span><select name="type"><option data-i18n="Any" value="Any">Any</option><option data-i18n="Meal" value="Meal">Meal</option><option data-i18n="Food" value="Food">Food</option><option data-i18n="Drink" value="Drink">Drink</option><option data-i18n="Supplement" value="Supplement">Supplement</option></select></label>
+<label><span data-i18n="Max prep time">Max prep time</span><select name="time"><option data-i18n="Any" value="Any">Any</option><option>5</option><option>10</option><option>15</option><option>30</option></select></label>
+<label><span data-i18n="Nutrition">Nutrition</span><select name="tag"><option data-i18n="Any" value="Any">Any</option><option data-i18n="High protein" value="High protein">High protein</option><option data-i18n="Carbohydrate-rich" value="Carbohydrate-rich">Carbohydrate-rich</option><option data-i18n="Balanced" value="Balanced">Balanced</option></select></label>
+<label><span data-i18n="Diet">Diet</span><select name="diet"><option data-i18n="Any" value="Any">Any</option><option data-i18n="Vegetarian" value="Vegetarian">Vegetarian</option><option data-i18n="Vegan" value="Vegan">Vegan</option></select></label>
+</div>
+<div class="filter-actions">
+<button data-i18n="Reset filters" onclick="resetFilters()" type="button">Reset filters</button>
+<button class="primary" data-i18n="Done" onclick="toggleFilters(false)" type="button">Done</button>
+</div>
+</div>
+</form>
+<div id="results"></div>
+</section>
+<section hidden="" id="detail-screen">
+<button data-i18n="← Back" id="back">← Back</button>
+<div class="meal-icon" id="meal-icon"></div>
+<h1 id="meal-name"></h1>
+<p class="muted" id="meal-summary"></p>
+<button class="primary" id="savebtn"></button>
+<div class="panel" id="nutrition-panel">
+<h2><span data-i18n="Nutrition facts">Nutrition facts</span></h2>
+<label><span data-i18n="Amount">Amount</span><select id="nutrition-unit"><option data-i18n="Per 100 g" value="100">Per 100 g</option><option data-i18n="Per serving" value="serving">Per serving</option></select></label>
+<div id="nutrition-values"></div>
+<small><span data-i18n="Illustrative estimates for prototype testing. Actual values vary.">Illustrative estimates for prototype testing. Actual values vary.</span></small>
+</div>
+<div class="panel" hidden="" id="supplement-panel"><h2><span data-i18n="Product information &amp; precautions">Product information &amp; precautions</span></h2><p id="supplement-info"></p></div>
+<div class="panel"><h2><span data-i18n="Why this item?">Why this item?</span></h2><p id="why"></p><small><span data-i18n="General guidance, not individualized advice.">General guidance, not individualized advice.</span></small></div>
+<div class="panel"><strong><span data-i18n="Suggested goals and exercise types">Suggested goals and exercise types</span></strong><p id="meal-goals"></p><small><span data-i18n="Illustrative categories, not personalized recommendations. Goals and exercise types can overlap.">Illustrative categories, not personalized recommendations. Goals and exercise types can overlap.</span></small></div>
+<div id="recipe-instructions">
+<h2><span data-i18n="Ingredients · 1 serving">Ingredients · 1 serving</span></h2><ul id="ingredients"></ul>
+<h2><span data-i18n="Preparation">Preparation</span></h2><ol id="steps"></ol>
+</div>
+<button data-i18n="Read nutrition guide →" onclick="show('guide')">Read nutrition guide →</button>
+</section>
+<section hidden="" id="saved-screen">
+<h1><span data-i18n="Saved items">Saved items</span></h1><div id="saved-meals"></div>
+</section>
+<section hidden="" id="guide-screen">
+<h1><span data-i18n="Understand your nutrition">Understand your nutrition</span></h1>
+<p><span data-i18n="Understand how food supports health, exercise and recovery. No previous knowledge needed.">Understand how food supports health, exercise and recovery. No previous knowledge needed.</span></p>
+<div class="guide-intro">
+<strong><span data-i18n="Start with the basics">Start with the basics</span></strong>
+<p><span data-i18n="You do not need a special workout meal or supplement to be healthy. Balanced everyday eating comes first. Open any topic below to learn at your own pace.">You do not need a special workout meal or supplement to be healthy. Balanced everyday eating comes first. Open any topic below to learn at your own pace.</span></p>
+</div>
+<div class="guide-topics">
+<details class="guide-topic">
+<summary><span aria-hidden="true" class="guide-icon">📖</span><span><strong><span data-i18n="Nutrition fundamentals">Nutrition fundamentals</span></strong><small><span data-i18n="Energy, protein, carbohydrates, fats and water">Energy, protein, carbohydrates, fats and water</span></small></span></summary>
+<div class="guide-content">
+<p><span data-i18n="Food supplies energy and nutrients for everyday activities, whether or not you exercise.">Food supplies energy and nutrients for everyday activities, whether or not you exercise.</span></p>
+<h3><span data-i18n="Carbohydrates">Carbohydrates</span></h3><p><span data-i18n="Provide energy for exercise and daily activities. Examples include oats, rice, wholegrain bread and fruit.">Provide energy for exercise and daily activities. Examples include oats, rice, wholegrain bread and fruit.</span></p>
+<h3><span data-i18n="Protein">Protein</span></h3><p><span data-i18n="Supports muscle repair and recovery, as well as other body functions. Examples include yogurt, chicken, eggs and beans.">Supports muscle repair and recovery, as well as other body functions. Examples include yogurt, chicken, eggs and beans.</span></p>
+<h3><span data-i18n="Fats">Fats</span></h3><p><span data-i18n="Provide energy and support normal body functions. Choose unsaturated sources such as nuts, seeds and olive oil more often. Larger fatty meals may take longer to digest.">Provide energy and support normal body functions. Choose unsaturated sources such as nuts, seeds and olive oil more often. Larger fatty meals may take longer to digest.</span></p>
+<h3><span data-i18n="Calories and hydration">Calories and hydration</span></h3><p><span data-i18n="Calories measure energy, not food quality. Drink water regularly and adjust for exercise duration, sweating and weather.">Calories measure energy, not food quality. Drink water regularly and adjust for exercise duration, sweating and weather.</span></p>
+<p class="guide-example"><strong><span data-i18n="Example:">Example:</span></strong><span data-i18n="Rice, beans, vegetables and a little olive oil provide a mixture of nutrients.">Rice, beans, vegetables and a little olive oil provide a mixture of nutrients.</span></p>
+</div>
+</details>
+<details class="guide-topic">
+<summary><span aria-hidden="true" class="guide-icon">🥗</span><span><strong><span data-i18n="Healthy eating &amp; fat loss">Healthy eating &amp; fat loss</span></strong><small><span data-i18n="Balanced habits, even if you do not exercise">Balanced habits, even if you do not exercise</span></small></span></summary>
+<div class="guide-content">
+<p><span data-i18n="Healthy eating is not simply eating less or avoiding all fat. A varied diet supplies enough energy, protein, fibre, vitamins and minerals.">Healthy eating is not simply eating less or avoiding all fat. A varied diet supplies enough energy, protein, fibre, vitamins and minerals.</span></p>
+<p><span data-i18n="For adults seeking fat loss, a sustained energy deficit is relevant, but extreme restriction is unnecessary and can be harmful. Focus on realistic habits rather than skipping meals.">For adults seeking fat loss, a sustained energy deficit is relevant, but extreme restriction is unnecessary and can be harmful. Focus on realistic habits rather than skipping meals.</span></p>
+<p class="guide-example"><strong><span data-i18n="Example:">Example:</span></strong><span data-i18n="Choose water more often instead of sugary drinks and include vegetables, whole grains and a protein source in meals.">Choose water more often instead of sugary drinks and include vegetables, whole grains and a protein source in meals.</span></p>
+<p><span data-i18n="Individual health needs differ. A dietitian can help with personalized guidance.">Individual health needs differ. A dietitian can help with personalized guidance.</span></p>
+</div>
+</details>
+<details class="guide-topic">
+<summary><span aria-hidden="true" class="guide-icon question-icon">?</span><span><strong><span data-i18n="Do I need workout meals?">Do I need workout meals?</span></strong><small><span data-i18n="When meal timing matters — and when it does not">When meal timing matters — and when it does not</span></small></span></summary>
+<div class="guide-content">
+<p><span data-i18n="Not necessarily. For many recreational exercisers, regular balanced meals, enough daily protein and adequate hydration are sufficient. You do not need to label meals as pre- or post-workout.">Not necessarily. For many recreational exercisers, regular balanced meals, enough daily protein and adequate hydration are sufficient. You do not need to label meals as pre- or post-workout.</span></p>
+<p><span data-i18n="Planning may help if you train for a long time, exercise intensely, feel hungry before exercise or have another training session soon afterwards.">Planning may help if you train for a long time, exercise intensely, feel hungry before exercise or have another training session soon afterwards.</span></p>
+<p class="guide-example"><strong><span data-i18n="Example:">Example:</span></strong><span data-i18n="If you ate lunch recently and feel comfortable during a short gym session, you may not need an extra snack. Your usual dinner can serve as your recovery meal.">If you ate lunch recently and feel comfortable during a short gym session, you may not need an extra snack. Your usual dinner can serve as your recovery meal.</span></p>
+<p><span data-i18n="The meal planner is an optional convenience, not a nutritional requirement.">The meal planner is an optional convenience, not a nutritional requirement.</span></p>
+</div>
+</details>
+<details class="guide-topic">
+<summary><span aria-hidden="true" class="guide-icon">⚡</span><span><strong><span data-i18n="Pre-workout nutrition">Pre-workout nutrition</span></strong><small><span data-i18n="Fuel for comfortable exercise">Fuel for comfortable exercise</span></small></span></summary>
+<div class="guide-content">
+<p><span data-i18n="A pre-workout meal or snack can provide energy when needed. Carbohydrate-rich foods are useful fuel, especially for longer or harder sessions.">A pre-workout meal or snack can provide energy when needed. Carbohydrate-rich foods are useful fuel, especially for longer or harder sessions.</span></p>
+<p><span data-i18n="Allow more digestion time for larger meals. If you are hungry shortly before exercise, a small familiar snack may be easier to tolerate. There is no single timing rule for everyone.">Allow more digestion time for larger meals. If you are hungry shortly before exercise, a small familiar snack may be easier to tolerate. There is no single timing rule for everyone.</span></p>
+<p class="guide-example"><strong><span data-i18n="Example:">Example:</span></strong><span data-i18n="A banana or toast can be a convenient snack; a normal meal earlier in the day may be enough.">A banana or toast can be a convenient snack; a normal meal earlier in the day may be enough.</span></p>
+<button class="guide-action" data-i18n="Explore pre-workout meals →" onclick="browse('Pre')">Explore pre-workout meals →</button>
+</div>
+</details>
+<details class="guide-topic">
+<summary><span aria-hidden="true" class="guide-icon">🏋️</span><span><strong><span data-i18n="Post-workout nutrition">Post-workout nutrition</span></strong><small><span data-i18n="Recovery and replenishing energy">Recovery and replenishing energy</span></small></span></summary>
+<div class="guide-content">
+<p><span data-i18n="Protein supports muscle repair, carbohydrates replenish used energy stores, and fluids help replace sweat losses. Overall daily intake matters more than a rigid meal deadline for most casual exercisers.">Protein supports muscle repair, carbohydrates replenish used energy stores, and fluids help replace sweat losses. Overall daily intake matters more than a rigid meal deadline for most casual exercisers.</span></p>
+<p><span data-i18n="Eating sooner can be useful after a demanding session, particularly if you have not eaten for a while or need to recover for another session soon.">Eating sooner can be useful after a demanding session, particularly if you have not eaten for a while or need to recover for another session soon.</span></p>
+<p class="guide-example"><strong><span data-i18n="Example:">Example:</span></strong><span data-i18n="Yogurt with fruit, or a regular dinner with rice, vegetables and beans or chicken, can support recovery.">Yogurt with fruit, or a regular dinner with rice, vegetables and beans or chicken, can support recovery.</span></p>
+<button class="guide-action" data-i18n="Explore post-workout meals →" onclick="browse('Post')">Explore post-workout meals →</button>
+</div>
+</details>
+<details class="guide-topic">
+<summary><span aria-hidden="true" class="guide-icon">💊</span><span><strong><span data-i18n="Understanding supplements">Understanding supplements</span></strong><small><span data-i18n="Protein powder, creatine and their limitations">Protein powder, creatine and their limitations</span></small></span></summary>
+<div class="guide-content">
+<p><span data-i18n="Supplements are optional. Protein powder can be convenient, but ordinary food can provide protein. Creatine can support repeated high-intensity exercise in some people, but it does not replace training or a balanced diet.">Supplements are optional. Protein powder can be convenient, but ordinary food can provide protein. Creatine can support repeated high-intensity exercise in some people, but it does not replace training or a balanced diet.</span></p>
+<p><span data-i18n="Pre-workout products may contain stimulants such as caffeine. Ingredients and effects vary; check labels and avoid assuming that more is better. Seek professional advice if you have a health condition or take medication.">Pre-workout products may contain stimulants such as caffeine. Ingredients and effects vary; check labels and avoid assuming that more is better. Seek professional advice if you have a health condition or take medication.</span></p>
+</div>
+</details>
+<details class="guide-topic">
+<summary><span aria-hidden="true" class="guide-icon">💡</span><span><strong><span data-i18n="Common nutrition myths">Common nutrition myths</span></strong><small><span data-i18n="What is true, and what is not?">What is true, and what is not?</span></small></span></summary>
+<div class="guide-content">
+<h3><span data-i18n="All fats are bad.">All fats are bad.</span></h3><p><span data-i18n="False. The body needs dietary fat; its type and amount matter.">False. The body needs dietary fat; its type and amount matter.</span></p>
+<h3><span data-i18n="Everyone needs a protein shake after exercise.">Everyone needs a protein shake after exercise.</span></h3><p><span data-i18n="False. A regular meal can meet your needs.">False. A regular meal can meet your needs.</span></p>
+<h3><span data-i18n="Eating less is always healthier.">Eating less is always healthier.</span></h3><p><span data-i18n="False. Adequate energy and a varied diet are important.">False. Adequate energy and a varied diet are important.</span></p>
+<h3><span data-i18n="Meal timing alone causes fat loss.">Meal timing alone causes fat loss.</span></h3><p><span data-i18n="False. Overall eating habits and energy balance matter.">False. Overall eating habits and energy balance matter.</span></p>
+</div>
+</details>
+</div>
+<div class="panel guide-goals"><h2><span data-i18n="Nutrition for different goals">Nutrition for different goals</span></h2><p><span data-i18n="Muscle gain requires adequate energy and protein. Cutting depends on overall energy balance. Cardio fueling depends on duration and intensity. Flexibility does not require a special diet.">Muscle gain requires adequate energy and protein. Cutting depends on overall energy balance. Cardio fueling depends on duration and intensity. Flexibility does not require a special diet.</span></p></div>
+<details class="guide-topic guide-references">
+<summary><span aria-hidden="true" class="guide-icon">▤</span><span><strong><span data-i18n="Sources &amp; further reading">Sources &amp; further reading</span></strong><small><span data-i18n="Evidence behind this guide">Evidence behind this guide</span></small></span></summary>
+<div class="guide-content">
+<p><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" rel="noopener noreferrer" target="_blank">World Health Organization — Healthy diet</a><br/><small><span data-i18n="Balanced nutrition, dietary fats and sugars.">Balanced nutrition, dietary fats and sugars.</span></small></p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/28919842/" rel="noopener noreferrer" target="_blank">ISSN position stand: nutrient timing (2017)</a><br/><small><span data-i18n="Exercise nutrition and the role of meal timing.">Exercise nutrition and the role of meal timing.</span></small></p>
+<p><a href="https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-Consumer/" rel="noopener noreferrer" target="_blank">NIH — Exercise and athletic performance supplements</a><br/><small><span data-i18n="Evidence and precautions for supplements.">Evidence and precautions for supplements.</span></small></p>
+<p><a href="https://www.eatright.org/" rel="noopener noreferrer" target="_blank">Academy of Nutrition and Dietetics</a></p>
+</div>
+</details>
+<p class="muted guide-disclaimer"><span data-i18n="General education, not personalized medical or dietary advice. The app’s nutrition estimates are illustrative, not a validated nutrition database.">General education, not personalized medical or dietary advice. The app’s nutrition estimates are illustrative, not a validated nutrition database.</span></p>
+</section>
+<section hidden="" id="plan-screen">
+<h1><span data-i18n="Meal planning">Meal planning</span></h1><p><span data-i18n="Choose your preferred meal times.">Choose your preferred meal times.</span></p>
+<p class="schedule-status" id="planner-status" role="status"></p>
+<form id="meal-plan">
+<label><span data-i18n="Pre-workout meal date">Pre-workout meal date</span><input name="date" required="" type="date"/></label>
+<label><span data-i18n="Pre-workout meal time">Pre-workout meal time</span><input name="pre" required="" type="time" value="16:30"/></label>
+<label><span data-i18n="Post-workout meal time">Post-workout meal time</span><input name="post" required="" type="time" value="19:30"/></label>
+<label class="next-day-option"><input name="nextDay" type="checkbox"/><span data-i18n="Post-workout meal is the next day">Post-workout meal is the next day</span></label>
+<div id="meal-interval"></div>
+<p id="plan-feedback" role="status"></p>
+<button class="primary" data-i18n="Save meal plan" id="save-plan" type="submit">Save meal plan</button>
+</form>
+<button class="clear-plan" data-i18n="Clear meal plan" id="clear-plan" type="button">Clear meal plan</button>
+<p class="muted"><span data-i18n="Prototype only: no actual notifications are sent.">Prototype only: no actual notifications are sent.</span></p>
+</section>
+<section hidden="" id="about-screen"><h1><span data-i18n="About this app">About this app</span></h1><p><span data-i18n="Workout Meals is an interactive nutrition prototype. Nutrition estimates are illustrative, not verified or personalized. Meal reminders are simulated.">Workout Meals is an interactive nutrition prototype. Nutrition estimates are illustrative, not verified or personalized. Meal reminders are simulated.</span></p><button data-i18n="Back to home" onclick="show('home')">Back to home</button></section>
+<p id="notice" role="status"></p>
 </main>
 <nav>
-    <button id="home" onclick="show('home')">⌂ Home</button>
-    <button id="explore" onclick="show('explore')">◈ Explore</button>
-    <button id="guide" onclick="show('guide')">▤ Guide</button>
-    <button id="saved" onclick="show('saved')">♡ Saved</button>
+<button data-i18n="⌂ Home" id="home" onclick="show('home')">⌂ Home</button>
+<button data-i18n="◈ Explore" id="explore" onclick="show('explore')">◈ Explore</button>
+<button data-i18n="▤ Guide" id="guide" onclick="show('guide')">▤ Guide</button>
+<button data-i18n="♡ Saved" id="saved" onclick="show('saved')">♡ Saved</button>
 </nav>
 <script src="meals.js"></script>
-<script src="script.js"></script>
+<script src="i18n.js"></script><script src="script.js"></script>
 </body>
 </html>

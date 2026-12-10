@@ -5,7 +5,7 @@
 body {
   margin: 0;
   background: #e8eee9;
-  font: 16px system-ui;
+  font: 16px system-ui, "Noto Sans Bengali", sans-serif;
   color: #20352b;
 }
 
@@ -14,7 +14,7 @@ main {
   margin: auto;
   background: #fafbf8;
   min-height: 100vh;
-  padding: 24px 20px 100px;
+  padding: 14px 18px 78px;
 }
 
 h1 {
@@ -107,13 +107,20 @@ nav {
   display: flex;
   background: white;
   border-top: 1px solid #c9d8cd;
-  padding: 10px;
-  gap: 6px;
+  padding: 7px 5px max(7px, env(safe-area-inset-bottom));
+  gap: 3px;
+  z-index: 10;
 }
 
 nav button {
   flex: 1;
   border: 0;
+  background: transparent;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 12px 3px;
+  min-height: 44px;
+  font-size: 14px;
 }
 
 nav button.active {
@@ -213,9 +220,11 @@ li {
 .macros dd { font-weight: 700; text-align: right; }
 
 /* Compact home layout; scrolling remains available. */
-main { padding: 14px 18px 78px; }
-.topbar { display: flex; align-items: center; justify-content: space-between; }
-.topbar small { font-weight: 700; letter-spacing: .06em; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.topbar small { flex: 1; font-weight: 700; letter-spacing: .03em; overflow-wrap: anywhere; }
+.topbar #header-title { font-size: 15px; letter-spacing: 0; }
+.language-control { display: flex; align-items: center; gap: 4px; margin: 0; }
+.language-control select { background: white; color: #20352b; border: 1px solid #c9d8cd; width: auto; max-width: 110px; margin: 0; padding: 8px 5px; font-size: 13px; border-radius: 6px; }
 .overflow-menu { position: relative; }
 .overflow-menu summary { list-style: none; cursor: pointer; font-size: 26px; width: 44px; height: 44px; text-align: center; }
 .overflow-menu summary::-webkit-details-marker { display: none; }
@@ -223,8 +232,7 @@ main { padding: 14px 18px 78px; }
 .menu-items button { display: block; width: 100%; text-align: left; border: 0; }
 #home-screen h1 { margin: 4px 0; }
 #home-screen > p { margin: 0 0 8px; color: #53685b; }
-#home-screen h2 { font-size: 19px; margin: 12px 0 6px; }
-#home-screen .hero { padding: 13px 15px; margin: 4px 0; font-size: 14px; }
+#home-screen h2 { font-size: 19px; margin: 22px 0 10px; }
 #home-screen .hero strong { font-size: 19px; margin-bottom: 3px; }
 .hero.post { background: #dcebdd; color: #20352b; }
 .hero.post:hover { background: #cce2cf; }
@@ -238,8 +246,6 @@ main { padding: 14px 18px 78px; }
 #exercises button { text-align: center; overflow-wrap: anywhere; }
 #exercises button strong { font-size: 12px !important; }
 #notice:empty { display: none; }
-nav { padding: 7px 5px max(7px, env(safe-area-inset-bottom)); gap: 3px; }
-nav button { padding: 12px 3px; min-height: 44px; font-size: 14px; }
 @media (max-width: 350px) { main { padding-inline: 12px; } }
 
 /* Compact discovery controls; advanced filters are optional. */
@@ -251,7 +257,7 @@ nav button { padding: 12px 3px; min-height: 44px; font-size: 14px; }
 .timing-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
 .timing-chips label { position: relative; cursor: pointer; }
 .timing-chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.timing-chips span { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 24px; background: #e8eee7; }
+.timing-chips label > span { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 24px; background: #e8eee7; }
 .timing-chips input:checked + span { background: #24583e; color: white; }
 .timing-chips input:focus-visible + span { outline: 3px solid #bd7825; }
 #active-filters { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -275,7 +281,8 @@ nav button { padding: 12px 3px; min-height: 44px; font-size: 14px; }
     width: 100%;
     min-height: 90px;
     padding: 18px 16px;
-    margin-bottom: 12px;
+    margin: 4px 0 12px;
+    font-size: 14px;
     text-align: left;
     border-radius: 14px;
 }
@@ -296,7 +303,7 @@ nav button { padding: 12px 3px; min-height: 44px; font-size: 14px; }
     font-size: 18px;
 }
 
-.hero-content span {
+.hero-content > span {
     font-size: 13px;
     line-height: 1.4;
 }
@@ -306,11 +313,6 @@ nav button { padding: 12px 3px; min-height: 44px; font-size: 14px; }
 }
 
 /* Homepage categories. Improve fitness goal and exercise cards */
-
-#home-screen h2 {
-    margin-top: 22px;
-    margin-bottom: 10px;
-}
 
 #home-screen #goals {
     gap: 10px;
@@ -440,17 +442,21 @@ nav button { padding: 12px 3px; min-height: 44px; font-size: 14px; }
 .guide-intro { background: #e7f0e7; border-left: 4px solid #24583e; border-radius: 12px; padding: 16px; margin: 18px 0; }
 .guide-intro p { margin: 7px 0 0; font-size: 15px; }
 .guide-topics { display: grid; gap: 10px; }
-.guide-topic { border: 1px solid #c9d8cd; border-radius: 12px; background: white; overflow: hidden; }
+.guide-topic { border: 1px solid #c9d8cd; border-radius: 8px; background: white; overflow: hidden; }
 .guide-topic summary { display: flex; align-items: center; gap: 12px; padding: 15px 12px; cursor: pointer; list-style: none; min-height: 72px; }
 .guide-topic summary::-webkit-details-marker { display: none; }
-.guide-topic summary::after { content: '+'; margin-left: auto; font-size: 22px; color: #24583e; flex-shrink: 0; }
-.guide-topic[open] summary::after { content: '−'; }
+.guide-topic summary::after { content: '›'; margin-left: auto; font-size: 24px; color: #666; flex-shrink: 0; }
+.guide-topic[open] summary::after { transform: rotate(90deg); }
 .guide-topic[open] summary { background: #f0f5ef; border-bottom: 1px solid #dce5dc; }
 .guide-topic summary:hover { background: #edf3e9; }
 .guide-topic summary:focus-visible { outline: 3px solid #bd7825; outline-offset: -4px; }
 .guide-topic summary strong, .guide-topic summary small { display: block; }
-.guide-topic summary small { color: #53685b; font-size: 12px; margin-top: 4px; line-height: 1.4; }
-.guide-number { display: grid; place-items: center; width: 35px; height: 35px; background: #e7f0e7; border-radius: 10px; color: #24583e; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+.guide-topic summary small { color: #53685b; font-size: 13px; margin-top: 4px; line-height: 1.4; }
+.guide-icon { display: grid; place-items: center; width: 30px; height: 30px; font-size: 20px; flex-shrink: 0; }
+.question-icon { color: #000; font-weight: 700; font-size: 19px; }
+.guide-topic summary > span:nth-child(2) { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.guide-topic summary strong { font-size: 15px; }
+.guide-topic summary strong span, .guide-topic summary small span { display: inline; }
 .guide-content { padding: 0 16px 16px; font-size: 15px; }
 .guide-content h3 { font-size: 15px; margin: 16px 0 4px; }
 .guide-content h3 + p { margin-top: 0; }
@@ -462,76 +468,9 @@ nav button { padding: 12px 3px; min-height: 44px; font-size: 14px; }
 .guide-content a { color: #24583e; overflow-wrap: anywhere; }
 .guide-disclaimer { margin-top: 16px; }
 
-/* Nutrition Guide card design */
-
-.guide-topics {
-    display: grid;
-    gap: 12px;
-}
-
-.guide-topic {
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.guide-topic summary {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    min-height: 72px;
-    box-sizing: border-box;
-    cursor: pointer;
-    list-style: none;
-}
-
-.guide-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    font-size: 20px;
-    flex-shrink: 0;
-    background: transparent;
-}
-
-.guide-topic summary strong {
-    display: block;
-    font-size: 15px;
-    font-weight: 600;
-    color: #222222;
-}
-
-.guide-topic summary small {
-    display: block;
-    margin-top: 5px;
-    font-size: 13px;
-    color: #666666;
-    line-height: 1.4;
-}
-
-.guide-topic summary::after {
-    content: '\203A';
-    margin-left: auto;
-    font-size: 24px;
-    font-weight: 400;
-    color: #777777;
-    transition: transform 0.2s ease;
-}
-
-.guide-topic[open] summary::after {
-    content: '\203A';
-    transform: rotate(90deg);
-}
-
-.guide-topic summary:hover {
-    background: #f8f9fa;
-}
-
-.guide-topic[open] summary {
-    background: #f8f9fa;
-    border-bottom: 1px solid #e0e0e0;
+/* Narrow screens and translated labels */
+@media (max-width: 360px) {
+  .topbar { gap: 3px; }
+  .language-control select { max-width: 95px; }
+  nav button { font-size: 12px; }
 }
